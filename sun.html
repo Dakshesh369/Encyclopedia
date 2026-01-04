@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sun</title>
+    <style>
+        body {
+            background: radial-gradient(circle at center, #111 60%, #222 100%);
+            margin: 0;
+            height: 100vh;
+            overflow: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        .canvas-container {
+            position: absolute;
+            overflow-y: auto;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: auto;
+            padding: 20px;
+            z-index: 0;
+        }
+
+        .title-box {
+            margin: 20px auto;
+            background: linear-gradient(90deg, #ff8c00, #ffd700);
+            color: #000;
+            padding: 12px 20px;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+            max-width: 800px;
+        }
+
+        h1 {
+            color: #ffd700;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px #ffae00;
+        }
+
+        p {
+            line-height: 1.6;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #ffd700;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px #ffae00;
+        }
+
+        img {
+            display: block;
+            margin: 15px auto;
+            max-width: 90%;
+            border-radius: 8px;
+        }
+
+        .btn-back,
+        .btn-next {
+            display: inline-block;
+            margin: 20px 10px;
+            padding: 12px 32px;
+            font-size: 1rem;
+            background: linear-gradient(45deg, #ffd700, #ff8c00);
+            color: #000;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-back {
+            left: 20px;
+        }
+
+        .btn-next {
+            right: 20px;
+        }
+
+        .btn-back:hover,
+        .btn-next:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #ffd700;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="canvas-container">
+        <div class="title-box">The Sun</div>
+        <div class="sun"></div>
+
+        <h1>Structure</h1>
+        <img src="Sun_poster.svg.png" alt="Sun structure diagram">
+
+        <h1>Core</h1>
+        <p>The core of the Sun extends from the centre to about 20–25% ...</p>
+
+        <h1>Radiative Zone</h1>
+        <p>The radiative zone is the thickest layer of the Sun...</p>
+
+        <h1>Tachocline</h1>
+        <p>The radiative zone and the convective zone are separated by...</p>
+
+        <h1>Convective Zone</h1>
+        <p>The Sun's convection zone extends from 0.7 solar radii ...</p>
+
+        <h1>Atmosphere</h1>
+        <p>The solar atmosphere is the region of the Sun that extends...</p>
+
+        <h2>Photosphere</h2>
+        <p>The visible surface of the Sun, the photosphere, is...</p>
+
+        <h2>Chromosphere</h2>
+        <img src="chromosphere.jpg" alt="Chromosphere">
+        <p>The chromosphere is the layer of the Sun's atmosphere...</p>
+
+        <h2>Corona</h2>
+        <img src="corona.jpg" alt="Solar corona">
+        <p>The corona is the outermost layer of the Sun's atmosphere...</p>
+
+        <h2>Heliosphere</h2>
+        <img src="Heliosphere.png" alt="Heliosphere diagram">
+        <p>The heliosphere is defined as the region of space where...</p>
+
+        <h1>Prominence</h1>
+        <img src="prominence.jpg" alt="Solar prominence" height="300px" width="600px">
+        <p>In solar physics, a prominence is a large plasma structure...</p>
+
+        <h1>Flare</h1>
+        <img src="solar flare.jpg" alt="Solar flare" height="300px" width="600px">
+        <p>A solar flare is a relatively intense, localized emission...</p>
+
+        <a href="solar.html" class="btn-back">Back</a>
+        <a href="Mercury.html" class="btn-next">Next</a>
+    </div>
+</body>
+
+</html>

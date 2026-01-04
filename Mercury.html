@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+    <title>Planet Mercury</title>
+    <style>
+        body {
+            background: radial-gradient(circle at center, #111 60%, #222 100%);
+            margin: 0;
+            height: 100vh;
+            overflow: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        #bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            min-width: 100vw;
+            min-height: 100vh;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            z-index: -2;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+
+
+
+        .description {
+            width: 80%;
+            max-width: 750px;
+            margin: 40px auto 80px auto;
+            background: rgba(20, 20, 30, 0.8);
+            padding: 20px 28px;
+            border-radius: 18px;
+            box-shadow: 0 4px 20px #0006;
+            text-align: center;
+            font-weight: bold;
+            color: #fbf8f8;
+            letter-spacing: 1px;
+            z-index: 4;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 10px;
+        }
+
+        .btn-back,
+        .btn-next {
+            display: inline-block;
+            margin: 20px 10px;
+            padding: 12px 32px;
+            font-size: 1rem;
+            background: linear-gradient(45deg, #ffd700, #ff8c00);
+            color: #000;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            position: fixed;
+            bottom: 20px;
+        }
+
+        .btn-back {
+            left: 20px;
+        }
+
+        .btn-next {
+            right: 20px;
+        }
+
+        .btn-back:hover,
+        .btn-next:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #ffd700;
+        }
+    </style>
+    </head>
+
+    <body>
+        <video autoplay muted loop id="bg-video">
+            <source src="Mercury-bg.mp4" type="video/mp4">
+        </video>
+        <div class="description">
+            <header>
+                <h1>MERCURY</h1>
+            </header>
+            <p>Mercury is the first planet from the Sun and the smallest in the Solar System. It is a rocky planet
+                with
+                a
+                trace atmosphere and a surface gravity slightly higher than that of Mars. The surface of Mercury is
+                similar
+                to Earth's Moon, being heavily cratered, with an expansive rupes system generated from thrust
+                faults,
+                and
+                bright ray systems, formed by ejecta. Its largest crater, Caloris Planitia, has a diameter of 1,550
+                km
+                (960
+                mi), which is about one-third the diameter of the planet (4,880 km or 3,030 mi). Being the most
+                inferior
+                orbiting planet, it always appears close to the sun in Earth's sky, either as a "morning star" or an
+                "evening star.” It is also the planet with the highest delta-v needed to travel to and from all
+                other
+                planets of the Solar System.</p>
+
+            </p>Mercury's sidereal year (88.0 Earth days) and sidereal day (58.65 Earth days) are in a 3:2 ratio, in
+            a
+            spin–orbit resonance. Consequently, one solar day (sunrise to sunrise) on Mercury lasts for around 176
+            Earth
+            days: twice the planet's sidereal year. This means that one side of Mercury will remain in sunlight for
+            one
+            Mercurian year of 88 Earth days; while during the next orbit, that side will be in darkness all the time
+            until the next sunrise after another 88 Earth days. Above the planet's surface is an extremely tenuous
+            exosphere and a faint magnetic field that is strong enough to deflect solar winds. Combined with its
+            high
+            orbital eccentricity, the planet's surface has widely varying sunlight intensity and temperature, with
+            the
+            equatorial regions ranging from −170 °C (−270 °F) at night to 420 °C (790 °F) during sunlight. Due to
+            its
+            very small axial tilt, the planet's poles are permanently shadowed. This strongly suggests that water
+            ice
+            could be present in the craters.</p>
+
+            <p>Like the other planets in the Solar System, Mercury formed approximately 4.5 billion years ago. There
+                are
+                many competing hypotheses about Mercury's origins and development, some of which incorporate
+                collision
+                with
+                planetesimals and rock vaporization; as of the early 2020s, many broad details of Mercury's
+                geological
+                history are still under investigation or pending data from space probes. Its mantle is highly
+                homogeneous,
+                which suggests that Mercury had a magma ocean early in its history, like the Moon. According to
+                current
+                models, Mercury may have a solid silicate crust and mantle overlaying a solid outer core, a deeper
+                liquid
+                core layer, and a solid inner core. Mercury is expected to be destroyed, along with Venus, and
+                possibly
+                the
+                Earth and the Moon, when the Sun becomes a Red Giant in approximately seven or eight billion years.
+            </p>
+
+            <p>Mercury is a classical planet that has been observed and recognized throughout history as a planet
+                (or
+                wandering star). In English, it is named after the ancient Roman god Mercurius (Mercury), god of
+                commerce
+                and communication, and the messenger of the gods. The first successful flyby of Mercury was
+                conducted by
+                Mariner 10 in 1974, and it has since been visited and explored by the MESSENGER and BepiColombo
+                orbiters.</p>
+            <div class="canvas-container"></div>
+            <canvas id="MercuryCanvas"></canvas>
+        </div>
+        <div class="nav-row">
+            <a href="sun.html" class="btn-back">Back</a>
+            <a href="venus.html" class="btn-next">Next</a>
+        </div>
+        </div>
+        <script>
+            const centerX = 200;
+            const centerY = 200;
+            const orbitRadius = 80;
+            const mercuryElem = document.getElementById('mercury');
+
+            function animateMercury() {
+                const now = performance.now() / 1000;
+                const angle = (now * 2.2);
+                const x = centerX + orbitRadius * Math.cos(angle) - 9;
+                const y = centerY + orbitRadius * Math.sin(angle) - 9;
+                mercuryElem.style.left = x + "px";
+                mercuryElem.style.top = y + "px";
+                requestAnimationFrame(animateMercury);
+            }
+            animateMercury();
+        </script>
+    </body>
+
+</html>

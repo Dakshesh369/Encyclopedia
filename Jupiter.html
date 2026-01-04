@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planet Jupiter</title>
+    <style>
+        body {
+            margin: 0;
+            background: radial-gradient(circle at center, #111 60%, #222 100%);
+            color: #fff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            height: 100vh;
+            overflow-y: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        header {
+            background: rgba(20, 20, 30, 0.8);
+            color: #f1f0f0;
+            padding: 3px;
+            max-width: 750px;
+            border-radius: 18px;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .description {
+            width: 80%;
+            max-width: 750px;
+            margin: 40px auto 80px auto;
+            background: rgba(20, 20, 30, 0.8);
+            padding: 20px 28px;
+            border-radius: 18px;
+            box-shadow: 0 4px 20px #0006;
+            text-align: center;
+            font-weight: bold;
+            color: #fbf8f8;
+            letter-spacing: 1px;
+            z-index: 4;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 10px;
+        }
+
+        .planet-image {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 12px auto;
+        }
+
+        .btn-back,
+        .btn-next {
+            display: inline-block;
+            margin: 20px 10px;
+            padding: 12px 32px;
+            font-size: 1rem;
+            background: linear-gradient(45deg, yellow, brown, orange, white, #FF0000);
+            color: #fbf8f8;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            position: fixed;
+            bottom: 20px;
+        }
+
+        .btn-back {
+            left: 20px;
+        }
+
+        .btn-next {
+            right: 20px;
+        }
+
+        .btn-back:hover,
+        .btn-next:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(74, 44, 44, 0.8);
+        }
+    </style>
+</head>
+
+<body>
+    <video id="bg-video" autoplay muted loop>
+        <source src="jupiter-bg .mp4" type="video/mp4">
+    </video>
+
+    <div class="description">
+        <header>
+            <h2><strong>Jupiter</strong></h2>
+        </header>
+        <p>Jupiter is the fifth planet from the Sun and the largest in the Solar System. It is a gas giant with a
+            mass nearly 2.5
+            times that of all the other planets in the Solar System combined and slightly less than one-thousandth
+            the mass of the
+            Sun. Its diameter is 11 times that of Earth and a tenth that of the Sun. Jupiter orbits the Sun at a
+            distance of 5.20 AU
+            (778.5 Gm), with an orbital period of 11.86 years.
+            It is the third-brightest natural object in the
+            Earth's night sky,
+            after the Moon and Venus, and has been observed since prehistoric times. Its name derives from that of
+            Jupiter, the
+            chief deity of ancient Roman religion.
+            (778.5 Gm), with an orbital period of 11.86 years.</p>
+        <img src="Jupiter.png" alt="Jupiter" height="300" width="300" style="float:left; margin-right: 20px;
+                border-radius: 2000px;">
+        <p>It is the third-brightest natural object in the
+            Earth's night sky,
+            after the Moon and Venus, and has been observed since prehistoric times. Its name derives from that of
+            Jupiter, the
+            chief deity of ancient Roman religion.</p>
+        <p>At least 97 moons orbit the planet; the four largest moons—Io, Europa, Ganymede, and Callisto—orbit
+            within the
+            magnetosphere and are visible with common binoculars. Ganymede, the largest of the four, is larger than
+            the planet
+            Mercury. Jupiter is surrounded by a faint system of planetary rings. The rings of Jupiter consist mainly
+            of dust and
+            have three main segments: an inner torus of particles known as the halo, a relatively bright main ring,
+            and an outer
+            gossamer ring. The rings have a reddish colour in visible and near-infrared light. The age of the ring
+            system is
+            unknown, possibly dating back to Jupiter's formation. Since 1973, Jupiter has been visited by nine
+            robotic probes: seven
+            flybys and two dedicated orbiters (with two more en route). Jupiter-like exoplanets have also been found
+            in other
+            planetary systems.</p>
+
+        <h2><b>Name and symbol</b></h2>
+        <p>In both the ancient Greek and Roman civilizations, Jupiter was named after the chief god of the divine
+            pantheon: Zeus to
+            the Greeks and Jupiter to the Romans. The International Astronomical Union formally adopted the name
+            Jupiter for the
+            planet in 1976 and has since named its newly discovered satellites for the god's lovers, favourites, and
+            descendants. The planetary symbol for Jupiter, ♃, descends from a Greek zeta with a horizontal stroke,
+            ⟨Ƶ⟩, as an
+            abbreviation for Zeus.
+
+            In Latin, Iovis is the genitive case of Iuppiter, i.e. Jupiter. It is associated with the etymology of
+            Zeus
+            ('sky
+            father'). The English equivalent, Jove, is known to have come into use as a poetic name for the planet
+            around the 14th
+            century.
+
+            Jovian is the adjectival form of Jupiter. The older adjectival form jovial, employed by astrologers in
+            the
+            Middle Ages,
+            has come to mean 'happy' or 'merry', moods ascribed to Jupiter's influence in astrology.
+
+            The original Greek deity Zeus supplies the root zeno-, which is used to form some Jupiter-related words,
+            such as
+            zenography.</p>
+        <h2><b>Formation and Migration</b></h2>
+        <p>
+            Jupiter is believed to be the oldest planet in the Solar System, having formed just one million years
+            after the Sun and
+            roughly 50 million years before Earth. Current models of Solar System formation suggest that Jupiter
+            formed at or
+            beyond the snow line: a distance from the early Sun where the temperature was sufficiently cold for
+            volatiles such as
+            water to condense into solids. First forming a solid core, the planet then accumulated its gaseous
+            atmosphere.
+            Therefore, the planet must have formed before the solar nebula was fully dispersed. During its
+            formation, Jupiter's
+            mass gradually increased until it had 20 times the mass of the Earth, approximately half of which was
+            made up of
+            silicates, ices and other heavy-element constituents.[26] When the proto-Jupiter grew larger than 50
+            Earth masses it
+            created a gap in the solar nebula. Thereafter, the growing planet reached its final mass in 3–4
+            million
+            years.</p>
+
+        <p>According to the "grand tack hypothesis", Jupiter began to form at a distance of roughly 3.5 AU (520
+            million km; 330
+            million mi) from the Sun. As the young planet accreted mass, its interaction with the gas disk orbiting
+            the Sun and the
+            orbital resonances from Saturn caused it to migrate inwards. This upset the orbits of several
+            super-Earths
+            orbiting closer to the Sun, causing them to collide destructively. Saturn would later have begun to
+            migrate inwards
+            at a faster rate than Jupiter until the two planets became captured in a 3:2 mean motion resonance at
+            approximately 1.5
+            AU (220 million km; 140 million mi) from the Sun. This changed the direction of migration, causing
+            them to migrate
+            away from the Sun and out of the inner system to their current locations. All of this happened over
+            a period of 3–6
+            million years, with the final migration of Jupiter occurring over several hundred thousand
+            years. Jupiter's
+            migration from the inner Solar System eventually allowed the inner planets—including Earth—to form from
+            the rubble.</p>
+
+        <p>There are several unresolved issues with the grand tack hypothesis. The resulting formation timescales
+            of terrestrial
+            planets appear to be inconsistent with the measured elemental composition. Jupiter would likely have
+            settled into an
+            orbit much closer to the Sun if it had migrated through the solar nebula. Some competing models of
+            Solar System
+            formation predict the formation of Jupiter with orbital properties that are close to those of the
+            present-day
+            planet. Other models predict Jupiter forming at distances much further out, such as 18 AU (2.7
+            billion km; 1.7
+            billion mi).</p>
+        <h2><b>Physical characteristics</b></h2>
+        <p>Jupiter is a gas giant, meaning its chemical composition is primarily hydrogen and helium. These
+            materials are
+            classified as gasses in planetary geology, a term that does not denote the state of matter. It is the
+            largest planet in
+            the Solar System, with a diameter of 142,984 km (88,846 mi) at its equator, giving it a volume 1,321
+            times that of the
+            Earth. Its average density, 1.326 g/cm3,[g] is lower than those of the four terrestrial
+            planets.</p>
+        <h2><b>Orbits</b></h2>
+        <p>Jupiter is the only planet whose barycentre with the Sun lies outside the volume of the Sun, though by 7%
+            of the Sun's
+            radius. The average distance between Jupiter and the Sun is 778 million km (5.20 AU) and it
+            completes an orbit
+            every 11.86 years. This is approximately two-fifths the orbital period of Saturn, forming a near orbital
+            resonance.
+            The orbital plane of Jupiter is inclined 1.30° compared to Earth. Because the eccentricity of its orbit
+            is 0.049,
+            Jupiter is slightly over 75 million km nearer the Sun at perihelion than aphelion, which means that
+            its orbit is
+            nearly circular. This low eccentricity is at odds with exoplanet discoveries, which have revealed
+            Jupiter-sized planets
+            with very high eccentricities. Models suggest this may be due to there being two giant planets in the
+            Solar System, as
+            the presence of a third or more giant planets tends to induce larger eccentricities.</p>
+        <h2><b>Observation</b></h2>
+        <p>Jupiter is usually the fourth-brightest object in the sky (after the Sun, the Moon, and Venus), although
+            at
+            opposition Mars can appear brighter than Jupiter. Depending on Jupiter's position with respect to the
+            Earth, it can vary
+            in visual magnitude from as bright as −2.94 at opposition down to −1.66 during conjunction with the
+            Sun. The mean
+            apparent magnitude is −2.20 with a standard deviation of 0.33. The angular diameter of Jupiter
+            likewise varies from
+            50.1 to 30.5 arc seconds. Favourable oppositions occur when Jupiter is passing through the perihelion
+            of its orbit,
+            bringing it closer to Earth. Near opposition, Jupiter will appear to go into retrograde motion for
+            a period of
+            about 121 days, moving backward through an angle of 9.9° before returning to prograde movement.</p>
+        <img src="jupiter-moons.jpg" alt="jupiter-moons" height="300" width="500" style="float:center; margin-left: 20px;
+                border-radius: 800px;">
+        <p>Because the orbit of Jupiter is outside that of Earth, the phase angle of Jupiter as viewed from Earth
+            is always less
+            than 11.5°; thus, Jupiter always appears nearly fully illuminated when viewed through Earth-based
+            telescopes. It was
+            during spacecraft missions to Jupiter that crescent views of the planet were obtained. A small
+            telescope will
+            usually show Jupiter's four Galilean moons and the cloud belts across Jupiter's atmosphere. A larger
+            telescope with an
+            aperture of 4–6 inches (10–15 cm) will show Jupiter's Great Red Spot when it faces Earth.</p>
+        <h2><b>Moons</b></h2>
+        <p>Jupiter has 97 known natural satellites, and it is likely that this number will go up due to increasing
+            telescopic
+            observations. Of these, only 16 are larger than 10 km in diameter. The four largest moons, known as the
+            Galilean moons, are Ganymede, Callisto, Io, and Europa (in order of decreasing size), and are visible
+            from Earth with
+            binoculars on a clear night.</p>
+        <b><strong>Galileo Moons</strong></b>
+        <p>The moons discovered by Galileo—Io, Europa, Ganymede, and Callisto—are among the largest in the Solar
+            System. The orbits
+            of Io, Europa, and Ganymede form a pattern known as a Laplace resonance; for every four orbits that Io
+            makes around
+            Jupiter, Europa makes exactly two orbits and Ganymede makes exactly one. This resonance causes the
+            gravitational effects
+            of the three large moons to distort their orbits into elliptical shapes, because each moon receives an
+            extra tug from
+            its neighbours at the same point in every orbit it makes. The tidal force from Jupiter, on the other
+            hand, works to
+            circularize their orbits.</p>
+        <img src="Galileo moons.jpg" height="300" width="500" alt="Galileo moons"
+            style="float:right; margin-left: 20px;">
+        <p>The eccentricity of their orbits causes regular flexing of the three moons' shapes, with Jupiter's
+            gravity stretching
+            them out as they approach it and allowing them to spring back to more spherical shapes as they swing
+            away. The friction
+            created by this tidal flexing generates heat in the interior of the moons. This is seen most
+            dramatically in the
+            volcanic activity of Io (which is subject to the strongest tidal forces), and to a lesser degree in
+            the geological
+            youth of Europa's surface, which indicates recent resurfacing of the moon's exterior.</p>
+        <h2><b>Interaction with the Solar System</b></h2>
+        <p>As the most massive of the eight planets, the gravitational influence of Jupiter has helped shape the
+            Solar System. With
+            the exception of Mercury, the orbits of the system's planets lie closer to Jupiter's orbital plane than
+            the Sun's
+            equatorial plane. The Kirkwood gaps in the asteroid belt are mostly caused by Jupiter, and the planet
+            may have been
+            responsible for the Late Heavy Bombardment in the inner Solar System's history.</p>
+
+        <p>In addition to its moons, Jupiter's gravitational field controls numerous asteroids that have settled
+            around the
+            Lagrangian points that precede and follow the planet in its orbit around the Sun. These are known as the
+            Trojan
+            asteroids, and are divided into Greek and Trojan "camps" to honour the Iliad. The first of these, 588
+            Achilles, was
+            discovered by Max Wolf in 1906; since then more than two thousand have been discovered. The largest is
+            624
+            Hektor.</p>
+
+        <p>The Jupiter family is defined as comets that have a semi-major axis smaller than Jupiter's; most
+            short-period comets
+            belong to this group. Members of the Jupiter family are thought to form in the Kuiper belt outside the
+            orbit
+            of Neptune.
+            During close encounters with Jupiter, they are perturbed into orbits with a smaller period, which then
+            becomes
+            circularized by regular gravitational interactions with the Sun and Jupiter.</p>
+
+        <h2><b>In Culture</b></h2>
+        <p>The existence of the planet Jupiter has been known since ancient times. It is visible to the naked eye in
+            the night sky
+            and can be seen in the daytime when the Sun is low. To the Babylonians, this planet represented
+            their god
+            Marduk, chief of their pantheon from the Hammurabi period.[229] They used Jupiter's roughly 12-year
+            orbit along the
+            ecliptic to define the constellations of their zodiac.</p>
+        <img src="Jupiter-bonatti.png" height="300" width="500" alt="Galileo moons"
+            style="float:right; margin-left: 20px;">
+        <p>The mythical Greek name for this planet is Zeus (Ζεύς), also referred to as Dias (Δίας), the planetary
+            name of which is
+            retained in modern Greek. The ancient Greeks knew the planet as Phaethon (Φαέθων), meaning "shining
+            one" or
+            "blazing star". The Greek myths of Zeus from the Homeric period showed particular similarities
+            to certain
+            Near-Eastern gods, including the Semitic El and Baal, the Sumerian Enlil, and the Babylonian god
+            Marduk. The
+            association between the planet and the Greek deity Zeus was drawn from Near Eastern influences and was
+            fully established
+            by the fourth century BC, as documented in the Epinomis of Plato and his contemporaries.</p>
+
+        <p>The god Jupiter is the Roman counterpart of Zeus, and he is the principal god of Roman mythology. The
+            Romans originally
+            called Jupiter the "star of Jupiter" (Iuppiter Stella), as they believed it to be sacred to its namesake
+            god. This name
+            comes from the Proto-Indo-European vocative compound *Dyēu-pəter (nominative: *Dyēus-pətēr, meaning
+            "Father Sky-God", or
+            "Father Day-God"). As the supreme god of the Roman pantheon, Jupiter was the god of thunder,
+            lightning, and storms,
+            and was called the god of light and sky.</p>
+        <img src="Napoli_MAN_9553.jpg" height="300" width="500" alt="Galileo moons"
+            style="float:left; margin-right: 20px;">
+
+        <p>In Vedic astrology, Hindu astrologers named the planet after Brihaspati, the religious teacher of the
+            gods, and called
+            it "Guru", which means the "Teacher". In Central Asian Turkic myths, Jupiter is called Erendiz
+            or Erentüz,
+            from eren (of uncertain meaning) and yultuz ("star"). The Turks calculated the period of the orbit of
+            Jupiter as 11
+            years and 300 days. They believed that some social and natural events connected to Erentüz's movements
+            in the sky.
+            The Chinese, Vietnamese, Koreans, and Japanese called it the "wood star" (Chinese: 木星; pinyin: mùxīng),
+            based on the
+            Chinese Five Elements. In China, it became known as the "year star" (Chinese: 歲星; pinyin:
+            suìxīng), as
+            Chinese astronomers noted that it jumped one zodiac constellation each year (with corrections). In some
+            ancient Chinese
+            writings, the years were, in principle, named in correlation with the Jovian zodiac signs.</p>
+    </div>
+    <div class="canvas-container"></div>
+    <canvas id="JupiterCanvas"></canvas>
+
+    <div class="nav-row">
+        <a href="mars.html" class="btn-back">Back</a>
+        <a href="saturn.html" class="btn-next">Next</a>
+    </div>
+
+    </div>
+    </div>
+    <script>
+        const video = document.getElementById("bg-video");
+        const fallback = document.getElementById("fallback");
+
+        video.onerror = function () {
+            fallback.style.background = "url('jupiter.jpg') center/cover no-repeat";
+            fallback.style.position = "fixed";
+            fallback.style.top = "0";
+            fallback.style.left = "0";
+            fallback.style.width = "100%";
+            fallback.style.height = "100%";
+            fallback.style.zIndex = "-1";
+        };
+        const planets = [
+            { id: 'mercury', r: 170 / 2, period: 3, offset: 0.1 },
+            { id: 'venus', r: 230 / 2, period: 7, offset: 0.3 },
+            { id: 'earth', r: 320 / 2, period: 11, offset: 0.6 },
+            { id: 'jupiter', r: 250, period: 30, offset: 0.8 },
+        ];
+        function animatePlanets() {
+            const centerX = 350, centerY = 350;
+            const time = Date.now() / 1000;
+
+            planets.forEach(p => {
+                const angle = 2 * Math.PI * ((time / p.period) + p.offset);
+                const x = centerX + p.r * Math.cos(angle);
+                const y = centerY + p.r * Math.sin(angle);
+                const planetEl = document.getElementById(p.id);
+                if (planetEl) {
+                    planetEl.style.left = `${x}px`;
+                    planetEl.style.top = `${y}px`;
+                }
+            });
+
+            requestAnimationFrame(animatePlanets);
+        }
+
+        animatePlanets();
+    </script>
+</body>
+
+</html>

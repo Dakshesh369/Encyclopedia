@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dwarf Planets</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(circle at center, #0b0c2a 40%, #000 100%);
+            color: #fff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: url("https://i.imgur.com/7bKQp6Y.png");
+            opacity: 0.15;
+            animation: stars 120s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes stars {
+            from {
+                background-position: 0 0;
+            }
+
+            to {
+                background-position: -2000px 2000px;
+            }
+        }
+
+        header {
+            max-width: 900px;
+            margin: 30px auto 20px;
+            background: rgba(20, 20, 40, 0.85);
+            padding: 20px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.6rem;
+        }
+
+        header p {
+            margin-top: 8px;
+            font-size: 1rem;
+            color: #ddd;
+            letter-spacing: 1px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px 30px 60px;
+        }
+
+        #planet-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .planet-link {
+            text-decoration: none;
+            color: inherit;
+            outline: none;
+        }
+
+        .planet-link:focus-visible .planet-card {
+            box-shadow: 0 0 0 3px #ffd700;
+        }
+
+        .planet-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 22px;
+            text-align: center;
+            -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px);
+            box-shadow: 0 0 18px rgba(0, 0, 0, 0.4);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            animation: fadeInUp 1s ease forwards;
+            cursor: pointer;
+        }
+
+        .planet-card::after {
+            content: "Open Wikipedia";
+            position: absolute;
+            bottom: 10px;
+            right: 12px;
+            font-size: 0.7rem;
+            color: #ccc;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .planet-card:hover::after {
+            opacity: 1;
+        }
+
+        .planet-card:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 0 32px rgba(255, 215, 0, 0.55);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .planet-img {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 0 22px rgba(255, 255, 255, 0.5);
+        }
+
+        .planet-card h2 {
+            color: #ffd700;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .planet-card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #eee;
+        }
+
+        .btn-back,
+        .btn-next {
+            display: inline-block;
+            margin: 20px 10px;
+            padding: 12px 32px;
+            font-size: 1rem;
+            background: linear-gradient(45deg, #1e44cb, #1e44cb);
+            color: #fbf8f8;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            position: fixed;
+            bottom: 20px;
+        }
+
+        .btn-back {
+            left: 20px;
+        }
+
+        .btn-next {
+            right: 20px;
+        }
+
+        .btn-back:hover,
+        .btn-next:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #3683e0;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Dwarf Planets of the Solar System</h1>
+        <p><b>Small celestial bodies orbiting the Sun</b></p>
+    </header>
+
+    <main>
+        <section id="planet-container" aria-label="Dwarf planets list"></section>
+    </main>
+
+    <a href="Neptune.html" class="btn-back">Back</a>
+    <a href="Aesteroids.html" class="btn-next">Next</a>
+
+    <script>
+        const dwarfPlanets = [
+            {
+                name: "Pluto",
+                image: "https://upload.wikimedia.org/wikipedia/commons/2/2a/Nh-pluto-in-true-color_2x_JPEG-edit-frame.jpg",
+                link: "https://en.wikipedia.org/wiki/Pluto",
+                description: "Once considered the ninth planet, Pluto lies in the Kuiper Belt."
+            },
+            {
+                name: "Eris",
+                image: "https://thumbs.dreamstime.com/b/eris-dwarf-planet-outer-space-watercolor-d-illustration-138170485.jpg",
+                link: "https://en.wikipedia.org/wiki/Eris_(dwarf_planet)",
+                description: "Eris is one of the most massive known dwarf planets."
+            },
+            {
+                name: "Haumea",
+                image: "https://as2.ftcdn.net/v2/jpg/09/70/86/53/1000_F_970865320_0KLPHO1EbgkVl4TgK0Q2IxQXFUspBGYt.jpg",
+                link: "https://en.wikipedia.org/wiki/Haumea",
+                description: "Haumea has an elongated shape and a rapid rotation."
+            },
+            {
+                name: "Makemake",
+                image: "https://img.favpng.com/25/4/2/makemake-dwarf-planet-uranus-international-astronomical-union-png-favpng-knpNe9vtCZW2DWaV4qPVDvQkD.jpg",
+                link: "https://en.wikipedia.org/wiki/Makemake",
+                description: "Makemake is a cold dwarf planet discovered in 2005."
+            },
+            {
+                name: "Ceres",
+                image: "https://thumbs.dreamstime.com/b/ceres-dwarf-planet-d-high-resolution-image-represent-very-rendering-108047934.jpg",
+                link: "https://en.wikipedia.org/wiki/Ceres_(dwarf_planet)",
+                description: "Ceres is the only dwarf planet in the asteroid belt."
+            }
+        ];
+
+
+        const container = document.getElementById("planet-container");
+
+        dwarfPlanets.forEach((planet, index) => {
+            const link = document.createElement("a");
+            link.href = planet.link;
+            link.target = "_blank";
+            link.rel = "noopener";
+            link.className = "planet-link";
+            link.setAttribute("aria-label", `Open ${planet.name} on Wikipedia`);
+
+            const card = document.createElement("div");
+            card.className = "planet-card";
+            card.style.animationDelay = `${index * 0.15}s`;
+
+            card.innerHTML = `
+            <div class="planet-img" style="background-image:url('${planet.image}')" loading="lazy"></div>
+            <h2>${planet.name}</h2>
+            <p>${planet.description}</p>
+        `;
+
+            link.appendChild(card);
+            container.appendChild(link);
+        });
+    </script>
+
+</body>
+
+</html>

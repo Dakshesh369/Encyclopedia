@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planet Uranus</title>
+    <style>
+        body {
+            margin: 0;
+            background: radial-gradient(circle at center, #111 60%, #222 100%);
+            color: #fff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            height: 100vh;
+            overflow-y: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            min-width: 100vw;
+            min-height: 100vh;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            z-index: -2;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        header {
+            background: rgba(20, 20, 30, 0.8);
+            color: #f1f0f0;
+            padding: 3px;
+            max-width: 750px;
+            border-radius: 18px;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .description {
+            width: 80%;
+            max-width: 750px;
+            margin: 40px auto 80px auto;
+            background: rgba(20, 20, 30, 0.8);
+            padding: 20px 28px;
+            border-radius: 18px;
+            box-shadow: 0 4px 20px #0006;
+            text-align: center;
+            font-weight: bold;
+            color: #fbf8f8;
+            letter-spacing: 1px;
+            z-index: 4;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 10px;
+        }
+
+        .btn-back,
+        .btn-next {
+            display: inline-block;
+            margin: 20px 10px;
+            padding: 12px 32px;
+            font-size: 1rem;
+            background: linear-gradient(45deg, #28568a, #28568a);
+            color: #fbf8f8;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            position: fixed;
+            bottom: 20px;
+        }
+
+        .btn-back {
+            left: 20px;
+        }
+
+        .btn-next {
+            right: 20px;
+        }
+
+        .btn-back:hover,
+        .btn-next:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #28568a;
+        }
+    </style>
+</head>
+
+<body>
+    <video autoplay muted loop id="bg-video">
+        <source src="uranus-bg(1).mp4" type="video/mp4">
+    </video>
+    <a href="Saturn.html" class="btn-back">Back</a>
+    <a href="Neptune.html" class="btn-next">Next</a>
+    <div class="Planet uranus">
+        <div class="description">
+            <header>
+                <h2><b>URANUS</b></h2>
+            </header>
+            <p>Uranus is the seventh planet from the Sun. It is a gaseous cyan-coloured ice giant. Most of the planet is
+                made of water,
+                ammonia, and methane in a supercritical phase of matter, which astronomy calls "ice" or volatiles. The
+                planet's
+                atmosphere has a complex layered cloud structure and has the lowest minimum temperature (49 K (−224 °C;
+                −371 °F)) of all
+                the Solar System's planets. It has a marked axial tilt of 82.23° with a retrograde rotation period of 17
+                hours and 14
+                minutes. This means that in an 84-Earth-year orbital period around the Sun, its poles get around 42
+                years of continuous
+                sunlight, followed by 42 years of continuous darkness.</p>
+            <h2>HISTORY</h2>
+            <p>Uranus is visible to the naked eye, but it was never recognised as a planet by ancient observers
+                because
+                of its dimness
+                and slow orbit. William Herschel first observed Uranus on 13 March 1781, leading to its discovery as
+                a planet,
+                expanding the known boundaries of the Solar System for the first time in history and making Uranus
+                the
+                first planet
+                classified as such with the aid of a telescope. The discovery of Uranus also effectively doubled the
+                size of the known
+                Solar System because Uranus is around twice as far from the Sun as the planet Saturn.</p>
+            <h2>FORMATION</h2>
+            <p>It is argued that the differences between the ice giants and the gas giants arise from their
+                formation
+                history. The Solar System is hypothesised to have formed from a rotating disk of gas and
+                dust known as the
+                presolar nebula. Much of the nebula's gas, primarily hydrogen and helium, formed the Sun, and the
+                dust
+                grains collected
+                together to form the first protoplanets. As the planets grew, some of them eventually accreted
+                enough
+                matter for their
+                gravity to hold on to the nebula's leftover gas. The more gas they held onto, the larger
+                they became; the
+                larger they became, the more gas they held onto until a critical point was reached, and their size
+                began
+                to increase
+                exponentially. The ice giants, with only a few Earth masses of nebular gas, never reached that
+                critical
+                point. Recent simulations of planetary migration have suggested that both ice giants formed
+                closer to the
+                Sun than their present positions, and moved outwards after formation.</p>
+            <h2>Atmosphere</h2>
+            <p>Although there is no well-defined solid surface within Uranus's interior, the outermost part of
+                Uranus's
+                gaseous
+                envelope that is accessible to remote sensing is called its atmosphere. Remote-sensing capability
+                extends down to
+                roughly 300 km below the 1 bar (100 kPa) level, with a corresponding pressure around 100 bar (10
+                MPa)
+                and temperature of
+                320 K (47 °C; 116 °F). The tenuous thermosphere extends over two planetary radii from the nominal
+                surface, which is
+                defined to lie at a pressure of 1 bar. The Uranian atmosphere can be divided into three layers: the
+                troposphere,
+                between altitudes of −300 and 50 km (−186 and 31 mi) and pressures from 100 to 0.1 bar (10 MPa to 10
+                kPa); the
+                stratosphere, spanning altitudes between 50 and 4,000 km (31 and 2,485 mi) and pressures of between
+                0.1
+                and 10−10 bar
+                (10 kPa to 10 μPa); and the thermosphere extending from 4,000 km to as high as 50,000 km from the
+                surface. There is
+                no mesosphere.</p>
+            <h2>Moons</h2>
+            <p>Uranus has 29 known natural satellites. The names of these satellites are chosen from
+                characters in the works
+                of William Shakespeare and Alexander Pope. The five main satellites are Miranda, Ariel,
+                Umbriel, Titania, and
+                Oberon. The Uranian satellite system is the least massive among those of the giant planets; the
+                combined mass of the
+                five major satellites would be less than half that of Triton (largest moon of Neptune) alone. The
+                largest of
+                Uranus's satellites, Titania, has a radius of only 788.9 km (490.2 mi), or less than half that of the
+                Moon, but slightly
+                more than Rhea, the second-largest satellite of Saturn, making Titania the eighth-largest moon in the
+                Solar System.
+                Uranus's satellites have relatively low albedos; ranging from 0.20 for Umbriel to 0.35 for Ariel (in
+                green light).
+                They are ice–rock conglomerates composed of roughly 50% ice and 50% rock. The ice may include ammonia
+                and carbon
+                dioxide.
+                <img src="Uranian Moon.png" alt="Uranus" height="300" width="500"
+                    style="float:right; margin-centre:50px; border-radius: 300px;">
+                Among the Uranian satellites, Ariel appears to have the youngest surface, with the fewest impact
+                craters, and Umbriel
+                the oldest. Miranda has fault canyons 20 km (12 mi) deep, terraced layers, and a chaotic
+                variation in surface
+                ages and features. Miranda's past geologic activity is thought to have been driven by tidal heating
+                at a time when
+                its orbit was more eccentric than currently, probably as a result of a former 3:1 orbital resonance with
+                Umbriel.
+                Extensional processes associated with upwelling diapirs are the likely origin of Miranda's
+                'racetrack'-like
+                coronae. Ariel is thought to have once been held in a 4:1 resonance with Titania.
+
+                Uranus has at least one horseshoe orbiter occupying the Sun–Uranus L3 Lagrangian point—a gravitationally
+                unstable region
+                at 180° in its orbit, 83982 Crantor. Crantor moves inside Uranus's co-orbital region on a
+                complex, temporary
+                horseshoe orbit. 2010 EU65 is also a promising Uranus horseshoe librator candidate.
+            </p>
+            <h2>Rings</h2>
+            <p>The Uranian rings are composed of extremely dark particles, which vary in size from micrometres to a
+                fraction of a
+                metre.[117] Thirteen distinct rings are presently known, the brightest being the ε ring. All except the
+                two rings of
+                Uranus are extremely narrow—they are usually a few kilometres wide. The rings are probably quite young;
+                the dynamics
+                considerations indicate that they did not form with Uranus. The matter in the rings may once have been
+                part of a moon
+                (or moons) that was shattered by high-speed impacts. From numerous pieces of debris that formed as a
+                result of those
+                impacts, only a few particles survived, in stable zones corresponding to the locations of the present
+                rings.
+                <img src="Uranian_rings.png" alt="Uranus" height="150" width="400"
+                    style="float:left; margin-right: 20px; border-radius: 30px;">
+                In December 2005, the Hubble Space Telescope detected a pair of previously unknown rings. The largest is
+                located twice
+                as far from Uranus as the previously known rings. These new rings are so far from Uranus that they are
+                called the
+                "outer" ring system. Hubble also spotted two small satellites, one of which, Mab, shares its orbit with
+                the outermost
+                newly discovered ring. The new rings bring the total number of Uranian rings to 13. In April 2006,
+                images of the
+                new rings from the Keck Observatory yielded the colours of the outer rings: the outermost is blue and
+                the other one
+                red. One hypothesis concerning the outer ring's blue colour is that it is composed of minute
+                particles of
+                water ice from the surface of Mab that are small enough to scatter blue light. In contrast, Uranus's
+                inner
+                rings appear grey.
+
+                Although the Uranian rings are very difficult to directly observe from Earth, advances in digital
+                imaging have allowed
+                several amateur astronomers to successfully photograph the rings with red or infrared filters;
+                telescopes with apertures
+                as small as 36 cm (14 inches) may be able to detect the rings with proper imaging equipment.
+            </p>
+            <h2>Exploration</h2>
+            <p>Launched in 1977, Voyager 2 made its closest approach to Uranus on 24 January 1986, coming within 81,500
+                km (50,600 mi)
+                of the cloudtops, before continuing its journey to Neptune. The spacecraft studied the structure and
+                chemical
+                composition of Uranus's atmosphere,[103] including its unique weather, caused by its extreme axial tilt.
+                It made the
+                first detailed investigations of its five largest moons and discovered 10 new ones. Voyager 2 examined
+                all nine of the
+                system's known rings and discovered two more. It also studied the magnetic field, its irregular
+                structure, its tilt and its unique corkscrew magnetotail caused by Uranus's sideways orientation.
+                <img src="Uranus_from_Saturn.png" alt="Uranus" height="250" width="300"
+                    style="float:left; margin-right: 20px; border-radius: 100px;">
+                In December 2005, the Hubble
+                No other spacecraft has flown by Uranus since then, though there have been many proposed missions to
+                revisit the Uranus
+                system. The possibility of sending the Cassini spacecraft from Saturn to Uranus was evaluated during a
+                mission extension
+                planning phase in 2009, but was ultimately rejected in favour of destroying it in the Saturnian
+                atmosphere, as it
+                would have taken about twenty years to get to the Uranian system after departing Saturn. A Uranus entry
+                probe could
+                use Pioneer Venus Multiprobe heritage and descend to 1–5 atmospheres. The Uranus Orbiter and Probe was
+                recommended
+                by the 2013–2022 Planetary Science Decadal Survey published in 2011; the proposal envisaged launch
+                during 2020–2023 and
+                a 13-year cruise to Uranus. The committee's opinion was reaffirmed in 2022, when a Uranus probe/orbiter
+                mission was
+                placed at the highest priority, due to the lack of knowledge about ice giants. Most recently, the CNSA's
+                Tianwen-4
+                Jupiter orbiter, launching in 2029, is planned to have a subprobe that will detach and get a gravity
+                assist instead of
+                entering orbit, flying by Uranus in March 2045 before heading to interstellar space. China also has
+                plans for a
+                potential Tianwen-5 that may orbit either Uranus or Neptune that have yet to come to fruition.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const planets = [
+            { id: 'mercury', r: 85, period: 3, offset: 0.1 },
+            { id: 'venus', r: 115, period: 7, offset: 0.3 },
+            { id: 'earth', r: 160, period: 11, offset: 0.6 },
+            { id: 'mars', r: 200, period: 18, offset: 0.2 },
+            { id: 'jupiter', r: 250, period: 30, offset: 0.8 },
+            { id: 'saturn', r: 300, period: 40, offset: 0.5 },
+            { id: 'uranus', r: 350, period: 60, offset: 0.4 },
+        ];
+        function animatePlanets() {
+            const cx = 350, cy = 350;
+            const t = Date.now() / 1000;
+            planets.forEach(planet => {
+                const angle = 2 * Math.PI * ((t / planet.period) + planet.offset);
+                const x = cx + planet.r * Math.cos(angle);
+                const y = cy + planet.r * Math.sin(angle);
+                const el = document.getElementById(planet.id);
+                if (el) {
+                    el.style.left = x + "px";
+                    el.style.top = y + "px";
+                }
+            });
+            requestAnimationFrame(animatePlanets);
+        }
+        animatePlanets();
+    </script>
+</body>
+
+</html>
+
+</body>
+
+</html>

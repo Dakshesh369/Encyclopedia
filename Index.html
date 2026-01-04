@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Encyclopedia</title>
+
+    <style>
+        :root {
+            --gold: #ffd700;
+            --bg-card: rgba(20, 20, 35, .88);
+            --glow: 0 0 25px rgba(255, 215, 0, .8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top, #020617, #000);
+            font-family: 'Segoe UI', sans-serif;
+            color: white;
+            overflow-x: hidden;
+            transition: opacity .4s ease;
+        }
+
+        #bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            min-width: 100vw;
+            min-height: 100vh;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            z-index: -2;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .stars,
+        .shooting-stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .stars {
+            background:
+                radial-gradient(2px 2px at 20% 30%, white, transparent),
+                radial-gradient(1.5px 1.5px at 80% 60%, white, transparent),
+                radial-gradient(1px 1px at 50% 80%, white, transparent),
+                radial-gradient(2px 2px at 10% 70%, white, transparent);
+            animation: twinkle 6s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            from {
+                opacity: .6
+            }
+
+            to {
+                opacity: 1
+            }
+        }
+
+        .shooting-stars::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: -30%;
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, white, transparent);
+            animation: shoot 6s infinite;
+            opacity: .8;
+        }
+
+        @keyframes shoot {
+            0% {
+                transform: translateX(0);
+                opacity: 0
+            }
+
+            10% {
+                opacity: 1
+            }
+
+            100% {
+                transform: translateX(160vw);
+                opacity: 0
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            color: var(--gold);
+            text-shadow: var(--glow);
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 15px var(--gold)
+            }
+
+            to {
+                text-shadow: 0 0 35px #ff9f00
+            }
+        }
+
+        .subtitle {
+            margin-top: 10px;
+            font-size: 1.1rem;
+            opacity: .9;
+        }
+
+        .search-box {
+            margin-top: 30px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 25px;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, .1);
+            color: white;
+            text-align: center;
+        }
+
+        .search-box input::placeholder {
+            color: #ccc;
+        }
+
+        .menu {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            width: 90%;
+            max-width: 1000px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 18px;
+            padding: 25px;
+            cursor: pointer;
+            transition: .4s ease;
+            box-shadow: 0 0 15px #000;
+        }
+
+        .card:hover {
+            transform: translateY(-12px) scale(1.06);
+            box-shadow: 0 0 30px rgba(255, 215, 0, .6);
+        }
+
+        .card span {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .card h2 {
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+
+        .card p {
+            font-size: .9rem;
+            opacity: .85;
+        }
+
+        .btn-back,
+        .btn-next {
+            display: inline-block;
+            margin: 20px 10px;
+            padding: 12px 32px;
+            font-size: 1rem;
+            background: linear-gradient(45deg, #0055ff, #0055ff);
+            color: #fbf8f8;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            position: fixed;
+            bottom: 20px;
+        }
+
+        .btn-back {
+            left: 20px;
+        }
+
+        .btn-next {
+            right: 20px;
+        }
+
+        .btn-back:hover,
+        .btn-next:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #19419f;
+        }
+
+        footer {
+            margin-top: 40px;
+            font-size: .8rem;
+            opacity: .6;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <video autoplay muted loop id="bg-video">
+        <source src="index-bg.mp4" type="video/mp4">
+    </video>
+    <div class="stars"></div>
+    <div class="shooting-stars"></div>
+
+    <div class="container">
+        <h1>Space Encyclopedia</h1>
+        <div class="subtitle">Explore the Universe • Galaxies • Solar System • Planets</div>
+
+        <div class="search-box">
+            <input type="text" id="search" placeholder="Search planets or topics..." aria-label="Search"
+                text-color="grey">
+        </div>
+
+        <div class="menu" id="menu">
+
+            <div class="card" data-name="planetary" onclick="openPage('PLANETARY.html')">
+                <span>🪐</span>
+                <h2>Planetary</h2>
+                <p>Start your cosmic journey</p>
+            </div>
+
+            <div class="card" data-name="universe" onclick="openPage('universe.html')">
+                <span>🌌</span>
+                <h2>Universe</h2>
+                <p>Big Bang & cosmic mysteries</p>
+            </div>
+
+            <div class="card" data-name="galaxy milkyway" onclick="openPage('galaxy.html')">
+                <span>🌠</span>
+                <h2>Milky Way</h2>
+                <p>Our home galaxy</p>
+            </div>
+
+            <div class="card" data-name="solar system" onclick="openPage('solar.html')">
+                <span>☀️</span>
+                <h2>Solar System</h2>
+                <p>Planets around the Sun</p>
+            </div>
+
+            <div class="card" data-name="sun" onclick="openPage('sun.html')">
+                <span>🔥</span>
+                <h2>The Sun</h2>
+                <p>Heart of our system</p>
+            </div>
+
+            <div class="card" data-name="mercury" onclick="openPage('Mercury.html')">
+                <span>🛰️</span>
+                <h2>Mercury</h2>
+                <p>Closest planet to Sun</p>
+            </div>
+
+            <div class="card" data-name="venus" onclick="openPage('venus.html')">
+                <span>🌋</span>
+                <h2>Venus</h2>
+                <p>Hottest planet</p>
+            </div>
+
+            <div class="card" data-name="earth" onclick="openPage('Earth.html')">
+                <span>🌍</span>
+                <h2>Earth</h2>
+                <p>Our home planet</p>
+            </div>
+
+            <div class="card" data-name="mars" onclick="openPage('mars.html')">
+                <span>🔴</span>
+                <h2>Mars</h2>
+                <p>The red planet</p>
+            </div>
+
+            <div class="card" data-name="jupiter" onclick="openPage('Jupiter.html')">
+                <span>🌀</span>
+                <h2>Jupiter</h2>
+                <p>Gas giant</p>
+            </div>
+
+            <div class="card" data-name="saturn" onclick="openPage('Saturn.html')">
+                <span>💫</span>
+                <h2>Saturn</h2>
+                <p>Ringed beauty</p>
+            </div>
+
+            <div class="card" data-name="uranus" onclick="openPage('uranus.html')">
+                <span>❄️</span>
+                <h2>Uranus</h2>
+                <p>Ice giant</p>
+            </div>
+
+            <div class="card" data-name="neptune" onclick="openPage('Neptune.html')">
+                <span>🌊</span>
+                <h2>Neptune</h2>
+                <p>Deep blue planet</p>
+            </div>
+
+            <div class="card" data-name="Dwarf planets" onclick="openPage('Dwarf planets.html')">
+                <span>🌑</span>
+                <h2>Dwarf Planets</h2>
+                <p>Small celestial bodies</p>
+            </div>
+
+            <div class="card" data-name="asteroids" onclick="openPage('Asteroids.html')">
+                <span>🪨</span>
+                <h2>Asteroids</h2>
+                <p>Rocky remnants from the early solar system</p>
+            </div>
+
+            <div class="card" data-name="Comets" onclick="openPage('Comets.html')">
+                <span>☄️</span>
+                <h2>Comets</h2>
+                <p>Ice and dust visitors from the outer solar system</p>
+            </div>
+            <a href="PLANETARY.html" class="btn-back">Back</a>
+            <a href="universe.html" class="btn-next">Next</a>
+        </div>
+
+        <footer>
+            © Space Encyclopedia Project | HTML • CSS • JavaScript
+        </footer>
+    </div>
+
+    <script>
+
+        function openPage(page) {
+            document.body.style.opacity = 0;
+            setTimeout(() => window.location.href = page, 400);
+        }
+
+        const searchInput = document.getElementById('search');
+        const cards = document.querySelectorAll('.card');
+
+        searchInput.addEventListener('keyup', () => {
+            const value = searchInput.value.toLowerCase();
+            cards.forEach(card => {
+                const match = card.dataset.name.includes(value);
+                card.style.display = match ? "block" : "none";
+            });
+        });
+    </script>
+
+</body>
+
+</html>

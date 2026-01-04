@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planet Saturn</title>
+    <style>
+        body {
+            margin: 0;
+            background: radial-gradient(circle at center, #111 60%, #222 100%);
+            color: #fff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            height: 100vh;
+            overflow-y: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            min-width: 100vw;
+            min-height: 100vh;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            z-index: -2;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        header {
+            background: rgba(20, 20, 30, 0.8);
+            color: #f1f0f0;
+            padding: 3px;
+            max-width: 750px;
+            border-radius: 18px;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .description {
+            width: 80%;
+            max-width: 750px;
+            margin: 40px auto 80px auto;
+            background: rgba(20, 20, 30, 0.8);
+            padding: 20px 28px;
+            border-radius: 18px;
+            box-shadow: 0 4px 20px #0006;
+            text-align: center;
+            font-weight: bold;
+            color: #fbf8f8;
+            letter-spacing: 1px;
+            z-index: 4;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 10px;
+        }
+
+        .btn-back,
+        .btn-next {
+            display: inline-block;
+            margin: 20px 10px;
+            padding: 12px 32px;
+            font-size: 1rem;
+            background: linear-gradient(45deg, #ffc594, #c3924f);
+            color: #fbf8f8;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            position: fixed;
+            bottom: 20px;
+        }
+
+        .btn-back {
+            left: 20px;
+        }
+
+        .btn-next {
+            right: 20px;
+        }
+
+        .btn-back:hover,
+        .btn-next:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #eddbad;
+        }
+    </style>
+</head>
+
+<body>
+    <video autoplay muted loop id="bg-video">
+        <source src="saturn-bg.mp4" type="video/mp4">
+    </video>
+    <div class="Planet Saturn">
+        <div class="description">
+            <header>
+                <h2>SATURN</h2>
+            </header>
+            <p>Saturn is the sixth planet from the Sun and the second largest in the Solar System, after Jupiter. It is
+                a gas giant,
+                with an average radius of about 9 times that of Earth. It has an eighth of the average density of Earth,
+                but is over 95
+                times more massive. Even though Saturn is almost as big as Jupiter, Saturn has less than a third of its
+                mass. Saturn
+                orbits the Sun at a distance of 9.59 AU (1,434 million km), with an orbital period of 29.45 years.</p>
+
+            <p>Saturn's interior is thought to be composed of a rocky core, surrounded by a deep layer of metallic
+                hydrogen, an
+                intermediate layer of liquid hydrogen and liquid helium, and an outer layer of gas. Saturn has a pale
+                yellow hue, due to
+                ammonia crystals in its upper atmosphere. An electrical current in the metallic hydrogen layer is
+                thought to give rise
+                to Saturn's planetary magnetic field, which is weaker than Earth's, but has a magnetic moment 580 times
+                that of Earth
+                because of Saturn's greater size. Saturn's magnetic field strength is about a twentieth that of
+                Jupiter.
+                <img src="Saturn.jpg" alt="Saturn" height="300" width="400" style="float:left; margin-right: 20px;
+                                border-radius: 300px;">
+                The outer
+                atmosphere is generally bland and lacking in contrast, although long-lived features can appear. Wind
+                speeds on Saturn
+                can reach 1,800 kilometres per hour (1,100 miles per hour).
+            </p>
+
+            <p>The planet has a bright and extensive system of rings, composed mainly of ice particles, with a smaller
+                amount of rocky
+                debris and dust. At least 274 moons orbit the planet, of which 63 are officially named; these do not
+                include the
+                hundreds of moonlets in the rings. Titan, Saturn's largest moon and the second largest in the Solar
+                System, is larger
+                (but less massive) than the planet Mercury and is the only moon in the Solar System that has a
+                substantial
+                atmosphere.</p>
+            <h2><strong>Name and Symbol</strong></h2>
+            <p>Saturn is named after the Roman god of wealth and agriculture, who was the father of the god Jupiter. Its
+                astronomical
+                symbol (♄) has been traced back to the Greek Oxyrhynchus Papyri, where it can be seen to be a Greek
+                kappa-rho ligature
+                with a horizontal stroke, as an abbreviation for Κρονος (Cronus), the Greek name for the planet ().
+                It later came to
+                look like a lower-case Greek eta, with the cross added at the top in the 16th century to Christianize
+                this pagan symbol.
+
+                The Romans named the seventh day of the week Saturday, Sāturni diēs, "Saturn's Day", for the planet
+                Saturn.</p>
+            <h2><strong>Physical Characteristics</strong></h2>
+            <h3><b>Internal Structure</b></h3>
+            <img src="Saturn_diagram.png" alt="Saturn" height="400" width="400" style="float:right; margin-right: 20px;
+                                            border-radius: 1000px;">
+            <p>Saturn has a hot interior, reaching 11,700 °C (21,100 °F) at its core, and radiates 2.5 times more energy
+                into space
+                than it receives from the Sun. Jupiter's thermal energy is generated by the Kelvin–Helmholtz mechanism
+                of slow
+                gravitational compression; but such a process alone may not be sufficient to explain heat production for
+                Saturn, because
+                it is less massive. An alternative or additional mechanism may be the generation of heat through the
+                "raining out" of
+                droplets of helium deep in Saturn's interior. As the droplets descend through the lower-density
+                hydrogen, the process
+                releases heat by friction and leaves Saturn's outer layers depleted of helium. These descending
+                droplets may
+                have accumulated into a helium shell surrounding the core. Rainfalls of diamonds have been suggested
+                to occur within
+                Saturn, as well as in Jupiter and ice giants Uranus and Neptune.</p>
+            <h3><b>Atmosphere</b></h3>
+            <p>Trace amounts of ammonia, acetylene, ethane, propane, phosphine, and methane have been detected in
+                Saturn's
+                atmosphere. The upper clouds are composed of ammonia crystals, while the lower level clouds
+                appear to
+                consist of either ammonium hydrosulfide (NH4SH) or water. Ultraviolet radiation from the Sun causes
+                methane
+                photolysis in the upper atmosphere, leading to a series of hydrocarbon chemical reactions with the
+                resulting products
+                being carried downward by eddies and diffusion. This photochemical cycle is modulated by Saturn's annual
+                seasonal
+                cycle. Cassini observed a series of cloud features found in northern latitudes, nicknamed the
+                "String of Pearls".
+                These features are cloud clearings that reside in deeper cloud layers.
+            </p>
+            <h3><b>Cloud layers</b></h3>
+            <p>The composition of the clouds varies with depth and increasing pressure. In the upper cloud layers, with
+                temperatures in
+                the range of 100–160 K and pressures extending between 0.5–2 bar, the clouds consist of ammonia ice.
+                Water ice clouds
+                begin at a level where the pressure is about 2.5 bar and extend down to 9.5 bar, where temperatures
+                range from 185 to
+                270 K.
+                <img src="Saturn_Storm.jpg" alt="Saturn" height="300" width="400"
+                    style="float:center; margin-right: 20px;border-radius: 50px;">
+                Intermixed in this layer is a band of ammonium hydrosulfide ice, lying in the pressure range 3–6
+                bar with
+                temperatures of 190–235 K. The lower layers, where pressures are between 10 and 20 bar and temperatures
+                are 270–330 K,
+                contains a region of water droplets with ammonia in aqueous solution.
+            </p>
+
+        </div>
+        <div class="canvas-container"></div>
+        <canvas id="SaturnCanvas"></canvas>
+        <div class="nav-row">
+            <a href="Jupiter.html" class="btn-back">Back</a>
+            <a href="Uranus.html" class="btn-next">Next</a>
+        </div>
+
+    </div>
+    </div>
+
+    <script>
+        const planets = [
+            { id: 'mercury', r: 170 / 2, period: 3, offset: 0.1 },
+            { id: 'venus', r: 230 / 2, period: 7, offset: 0.3 },
+            { id: 'earth', r: 320 / 2, period: 11, offset: 0.6 },
+            { id: 'mars', r: 200, period: 18, offset: 0.2 },
+            { id: 'jupiter', r: 250, period: 30, offset: 0.8 },
+            { id: 'saturn', r: 300, period: 40, offset: 0.5 },
+        ];
+        function animatePlanets() {
+            const cx = 350, cy = 350;
+            const t = Date.now() / 1000;
+            planets.forEach(planet => {
+                const angle = 2 * Math.PI * ((t / planet.period) + planet.offset);
+                const x = cx + planet.r * Math.cos(angle);
+                const y = cy + planet.r * Math.sin(angle);
+                const el = document.getElementById(planet.id);
+                if (el) {
+                    el.style.left = x + "px";
+                    el.style.top = y + "px";
+                }
+            });
+            requestAnimationFrame(animatePlanets);
+        }
+        animatePlanets();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Asteroids</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(circle at center, #0b0c2a 40%, #000 100%);
+            color: #a8d8ff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        #bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            min-width: 100vw;
+            min-height: 100vh;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            z-index: -2;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        header {
+            max-width: 900px;
+            margin: 30px auto;
+            background: rgba(20, 20, 40, 0.85);
+            padding: 20px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+        }
+
+        header h1 {
+            font-size: 2.6rem;
+            margin: 0;
+        }
+
+        header p {
+            margin-top: 8px;
+            color: #ddd;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        #asteroid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .asteroid-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 22px;
+            text-align: center;
+            -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px);
+            cursor: pointer;
+            transition: 0.4s;
+        }
+
+        .asteroid-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(173, 216, 230, 0.6);
+        }
+
+        h2 {
+            color: #7c7272;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: #111;
+            padding: 25px;
+            max-width: 500px;
+            width: 90%;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        @keyframes pop {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-content a {
+            display: inline-block;
+            margin-top: 15px;
+            color: #4fa3ff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .close {
+            margin-top: 20px;
+            padding: 8px 20px;
+            background: #1e44cb;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 8px 20px;
+            background: #1e44cb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .btn-back,
+        .btn-next {
+            display: inline-block;
+            margin: 20px 10px;
+            padding: 12px 32px;
+            font-size: 1rem;
+            background: linear-gradient(45deg, #1e44cb, #1e44cb);
+            color: #fbf8f8;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            position: fixed;
+            bottom: 20px;
+        }
+
+        .btn-back {
+            left: 20px;
+        }
+
+        .btn-next {
+            right: 20px;
+        }
+
+        .btn-back:hover,
+        .btn-next:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #3683e0;
+        }
+    </style>
+</head>
+
+<body>
+    <video autoplay muted loop id="bg-video">
+        <source src="Aesteroids.mp4" type="video/mp4">
+    </video>
+    <header>
+        <h1>Asteroids of the Solar System</h1>
+        <p><b>Rocky remnants from the early solar system</b></p>
+    </header>
+
+    <main>
+        <section id="asteroid-container"></section>
+    </main>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h2 id="modal-title"></h2>
+            <p id="modal-desc"></p>
+            <a id="wiki-link" target="_blank">More Info</a><br>
+            <button class="close" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        const asteroids = [
+            {
+                name: "Vesta",
+                description: "Vesta is one of the brightest asteroids and has a layered interior.",
+                wiki: "https://en.wikipedia.org/wiki/4_Vesta"
+            },
+            {
+                name: "Pallas",
+                description: "Pallas has an unusual orbit and is one of the largest asteroids.",
+                wiki: "https://en.wikipedia.org/wiki/2_Pallas"
+            },
+            {
+                name: "Eros",
+                description: "Eros is a near-Earth asteroid studied by the NEAR Shoemaker mission.",
+                wiki: "https://en.wikipedia.org/wiki/433_Eros"
+            },
+            {
+                name: "Bennu",
+                description: "Bennu is a near-Earth asteroid visited by OSIRIS-REx.",
+                wiki: "https://en.wikipedia.org/wiki/101955_Bennu"
+            }
+        ];
+
+        const container = document.getElementById("asteroid-container");
+
+        asteroids.forEach(ast => {
+            const card = document.createElement("div");
+            card.className = "asteroid-card";
+
+            card.innerHTML = `
+            <div class="asteroid-img" style="background-image:url('${ast.image}')"></div>
+            <h2>${ast.name}</h2>
+            <p>${ast.description}</p>
+        `;
+
+            card.onclick = () => openModal(ast);
+            container.appendChild(card);
+        });
+
+        function openModal(ast) {
+            document.getElementById("modal").style.display = "flex";
+            document.getElementById("modal-title").textContent = ast.name;
+            document.getElementById("modal-desc").textContent = ast.description;
+            document.getElementById("wiki-link").href = ast.wiki;
+        }
+
+        function closeModal() {
+            document.getElementById("modal").style.display = "none";
+        }
+    </script>
+    <a href="Dwarf planets.html" class="btn-back">Back</a>
+    <a href="Comets.html" class="btn-next">Next</a>
+
+</body>
+
+</html>

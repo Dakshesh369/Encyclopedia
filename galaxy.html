@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Milky Way Galaxy</title>
+    <style>
+        :root {
+            --panel-w: 80%;
+            --panel-max-w: 750px;
+            --panel-bg: rgba(20, 20, 30, 0.8);
+        }
+
+        body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(ellipse at center, #0b0d18 70%, #040612 100%);
+            overflow-y: auto;
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        #bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            min-width: 100vw;
+            min-height: 100vh;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            z-index: -2;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(20, 20, 30, 0.8);
+            color: #f1f0f0;
+            padding: 3px;
+            max-width: 750px;
+            border-radius: 18px;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .description {
+            width: 80%;
+            max-width: 750px;
+            margin: 40px auto 80px auto;
+            background: rgba(20, 20, 30, 0.8);
+            padding: 20px 28px;
+            border-radius: 18px;
+            box-shadow: 0 4px 20px #0006;
+            text-align: center;
+            font-weight: bold;
+            color: #fbf8f8;
+            letter-spacing: 1px;
+            z-index: 4;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 10px;
+        }
+
+        .controls {
+            width: var(--panel-w);
+            max-width: var(--panel-max-w);
+            margin: 10px auto 50px;
+            text-align: center;
+            position: relative;
+            z-index: 3;
+        }
+
+        .header {
+            background-color: #f1f1f1;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .btn-back,
+        .btn-next {
+            display: inline-block;
+            margin: 20px 10px;
+            padding: 12px 32px;
+            font-size: 1rem;
+            background: linear-gradient(45deg, #ffd700, #ff8c00);
+            color: #000;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            position: fixed;
+            bottom: 20px;
+        }
+
+        .btn-back {
+            left: 20px;
+        }
+
+        .btn-next {
+            right: 20px;
+        }
+
+        .btn-back:hover,
+        .btn-next:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #ffd700;
+        }
+
+        .cluster-image {
+            float: right;
+            margin-left: 20px;
+            border-radius: 2000px;
+            height: 250px;
+            width: 400px;
+        }
+    </style>
+</head>
+
+<body>
+    <video autoplay muted loop id="bg-video">
+        <source src="galaxy-bg.mp4" type="video/mp4">
+    </video>
+    <div class="container">
+        <header>
+            <h2><b>MilkiWay Galaxy</b></h2>
+        </header>
+
+        <h1><strong>GALAXY</strong></h1>
+        <p><img src="Galaxy 1.jpg" alt="Milky Way galaxy photograph" height="300" width="400"
+                style="float:left; margin-right: 20px;">
+        <h3>A galaxy is a system of stars, stellar remnants, interstellar gas, dust, and dark matter bound
+            together
+            by
+            gravity. The word is derived from the Greek galaxias (γαλαξίας), literally 'milky', a reference to
+            the
+            Milky
+            Way
+            galaxy that contains the Solar System. Galaxies, averaging an estimated 100 million stars, range in
+            size
+            from dwarfs
+            with less than a thousand stars, to the largest galaxies known supergiants with one hundred trillion
+            stars,
+            each
+            orbiting its galaxy's centre of mass. Most of the mass in a typical galaxy is in the form of dark
+            matter,
+            with only a
+            few per cent of that mass visible in the form of stars and nebulae. Supermassive black holes are a
+            common
+            feature at the
+            centres of galaxies.
+
+            Galaxies are categorised according to their visual morphology as elliptical, spiral, or irregular.
+            The
+            Milky Way
+            is an example of a spiral galaxy. It is estimated that there are between 200 billion(2×1011) to 2
+            trillion
+            galaxies in the observable universe. Most galaxies are 1,000 to 100,000 parsecs in diameter
+            (approximately
+            3,000 to
+            300,000 light years) and are separated by distances in the order of millions of parsecs (or
+            megaparsecs).
+            For
+            comparison, the Milky Way has a diameter of at least 26,800 parsecs (87,400 ly)and is separated from
+            the
+            Andromeda Galaxy, its nearest large neighbour, by just over 750,000 parsecs (2.5 million ly).
+
+            The space between galaxies is filled with a tenuous gas (the intergalactic medium) with an average
+            density
+            of less than
+            one atom per cubic metre. Most galaxies are gravitationally organised into groups, clusters and
+            superclusters. The Milky
+            Way is part of the Local Group, which it dominates along with the Andromeda Galaxy. The group is
+            part of
+            the
+            Virgo
+            Supercluster. At the largest scale, these associations are generally arranged into sheets and
+            filaments
+            structure named
+            Laniakea.
+        </h3>
+        </p>
+
+        <h1><strong>NOMENCLATURE</strong></h1>
+        <p>
+            <img src=Galaxy_Cluster.jpg alt="Galaxy cluster photograph" height="250" width="400"
+                style="float:right; margin-left: 20px; border-radius: 2000px;">
+        <h3>Millions of galaxies have been catalogued, but only a few have well-established names, such as the
+            Andromeda Galaxy, the Magellanic Clouds, the Whirlpool Galaxy, and the Sombrero Galaxy. Astronomers
+            work with
+            numbers from
+            certain catalogues, such as the Messier catalogue, the NGC (New General Catalogue), the IC (Index
+            Catalogue),
+            the CGCG
+            (Catalogue of Galaxies and of Clusters of Galaxies), the MCG (Morphological Catalogue of Galaxies),
+            the UGC
+            (Uppsala
+            General Catalogue of Galaxies), and the PGC (Catalogue of Principal Galaxies, also known as LEDA).
+            All the well-known galaxies appear in one or more of these catalogues but each time under a
+            different
+            number.
+            For example, Messier 109 (or "M109")
+            is a spiral galaxy having the number 109 in the catalogue of Messier. It also has the designations
+            NGC 3992,
+            UGC
+            6937, CGCG 269–023, MCG +09-20-044, and PGC 37617 (or LEDA 37617), among others. Millions of fainter
+            galaxies
+            are known by their identifiers in sky surveys such as the Sloan Digital Sky Survey.
+        </h3>
+        </p>
+
+        <h1><strong>Distinction from other nebulae</strong></h1>
+        <p><img src="galaxy 3.png" alt="Andromeda Galaxy historical observation" height="250" width="400"
+                style="float:right; margin-left: 20px; border-radius: 40px;">
+        <h3>A few galaxies outside the Milky Way are visible on a dark night to the unaided eye, including the
+            Andromeda
+            Galaxy,
+            Large Magellanic Cloud, Small Magellanic Cloud, and the Triangulum Galaxy. In the 10th century,
+            Persian
+            astronomer Abd
+            al-Rahman al-Sufi made the earliest recorded identification of the Andromeda Galaxy, describing it
+            as a
+            "small
+            cloud". In 964, he probably mentioned the Large Magellanic Cloud in his Book of Fixed Stars,
+            referring
+            to "Al Bakr
+            of the southern Arabs", since at a declination of about 70° south it was not visible where he lived.
+            It
+            was not well
+            known to Europeans until Magellan's voyage in the 16th century. The Andromeda Galaxy was later
+            independently
+            noted by Simon Marius in 1612.
+
+            In 1734, philosopher Emanuel Swedenborg in his Principia speculated that there might be other
+            galaxies
+            outside that were
+            formed into galactic clusters that were minuscule parts of the universe that extended far beyond
+            what
+            could
+            be seen.
+            Swedenborg's views "are remarkably close to the present-day views of the cosmos." In 1745, Pierre
+            Louis
+            Maupertuis
+            conjectured that some nebula-like objects were collections of stars with unique properties,
+            including a
+            glow
+            exceeding
+            the light its stars produced on their own, and repeated Johannes Hevelius's view that the bright
+            spots
+            were
+            massive and
+            flattened due to their rotation. In 1750, Thomas Wright correctly speculated that the Milky Way was
+            a
+            flattened disk
+            of stars, and that some of the nebulae visible in the night sky might be separate Milky Ways.</h3>
+        </p>
+
+        <h1><strong>Multi-Wavelength Operation</strong></h1>
+        <p><img src="Andromeda_galaxy.jpg" alt="Andromeda Galaxy" height="250" width="300"
+                style="float:center; margin-right: 20px; border-radius: 60px;">
+        <h3>Advances in astronomy have always been driven by technology. After centuries of success in optical
+            astronomy, recent
+            decades have seen major progress in other regions of the electromagnetic spectrum.
+
+            The dust present in the interstellar medium is opaque to visual light. It is more transparent to
+            far-infrared, which can
+            be used to observe the interior regions of giant molecular clouds and galactic cores in great
+            detail.
+            Infrared is
+            also used to observe distant, red-shifted galaxies that were formed much earlier. Water vapor and
+            carbon
+            dioxide absorb
+            a number of useful portions of the infrared spectrum, so high-altitude or space-based telescopes are
+            used
+            for infrared
+            astronomy.
+
+            The first non-visual study of galaxies, particularly active galaxies, was made using radio
+            frequencies.
+            The
+            Earth's
+            atmosphere is nearly transparent to radio between 5 MHz and 30 GHz. The ionosphere blocks signals
+            below
+            this
+            range.
+            Large radio interferometers have been used to map the active jets emitted from active nuclei.
+
+            Ultraviolet and X-ray telescopes can observe highly energetic galactic phenomena. Ultraviolet flares
+            are
+            sometimes
+            observed when a star in a distant galaxy is torn apart from the tidal forces of a nearby black hole.
+            The
+            distribution of hot gas in galactic clusters can be mapped by X-rays. The existence of supermassive
+            black
+            holes at the
+            cores of galaxies was confirmed through X-ray astronomy.</h3>
+        </p>
+        <h1><strong>Modern Research</strong></h1>
+        <p><img src="Rotation_curve_of_spiral_galaxy_Messier_33_(Triangulum).png"
+                alt="Rotation curve of spiral galaxy Messier 33 (Triangulum)" height="250" width="500"
+                style="float:left; margin: right 15px; border-radius: 50px;">
+        <h3>In 1944, Hendrik van de Hulst predicted that microwave radiation with wavelength of 21 cm would be
+            detectable from
+            interstellar atomic hydrogen gas; and in 1951 it was observed. This radiation is not affected by
+            dust
+            absorption,
+            and so its Doppler shift can be used to map the motion of the gas in this galaxy. These observations
+            led
+            to
+            the
+            hypothesis of a rotating bar structure in the center of this galaxy. With improved radio telescopes,
+            hydrogen gas
+            could also be traced in other galaxies. In the 1970s, Vera Rubin uncovered a discrepancy between
+            observed
+            galactic
+            rotation speed and that predicted by the visible mass of stars and gas. Today, the galaxy rotation
+            problem
+            is thought to
+            be explained by the presence of large quantities of unseen dark matter.
+
+            Beginning in the 1990s, the Hubble Space Telescope yielded improved observations. Among other
+            things,
+            its
+            data helped
+            establish that the missing dark matter in this galaxy could not consist solely of inherently faint
+            and
+            small
+            stars.
+            The Hubble Deep Field, an extremely long exposure of a relatively empty part of the sky, provided
+            evidence
+            that there
+            are about 125 billion (1.25×1011) galaxies in the observable universe. Improved technology in
+            detecting
+            the spectra
+            invisible to humans (radio telescopes, infrared cameras, and x-ray telescopes) allows detection of
+            other
+            galaxies that
+            are not detected by Hubble. Particularly, surveys in the Zone of Avoidance (the region of sky
+            blocked at
+            visible-light
+            wavelengths by the Milky Way) have revealed a number of new galaxies.
+
+            A 2016 study published in The Astrophysical Journal, led by Christopher Conselice of the University
+            of
+            Nottingham,
+            analyzed many sources of data to estimate that the observable universe (up to z=8) contained at
+            least
+            two
+            trillion
+            (2×1012) galaxies, a factor of 10 more than are directly observed in Hubble images. However,
+            later
+            observations with the New Horizons space probe from outside the zodiacal light observed less cosmic
+            optical
+            light than
+            Conselice while still suggesting that direct observations are missing galaxies</h3>
+        </p>
+        <h1><strong>Ellipticals</strong></h1>
+        <p>
+        <h3>The Hubble classification system rates elliptical galaxies on the basis of their ellipticity,
+            ranging from E0,
+            being nearly spherical, up to E7, which is highly elongated. These galaxies have an ellipsoidal
+            profile, giving
+            them an elliptical appearance regardless of the viewing angle. Their appearance shows little
+            structure and they
+            typically have relatively little interstellar matter. Consequently, these galaxies also have a low
+            portion of
+            open clusters and a reduced rate of new star formation. Instead, they are dominated by generally
+            older, more
+            evolved stars that are orbiting the common center of gravity in random directions. The stars contain
+            low
+            abundances of heavy elements because star formation ceases after the initial burst. In this sense
+            they have some
+            similarity to the much smaller globular clusters.</h3>
+        </p>
+        <h1><strong>Type-cD galaxies</strong></h1>
+        <p><img src="Galaxy_Cluster.jpg" alt="Galaxy cluster Abell 1413" height="200" width="400"
+                style="float:left; margin: right 15px; border-radius: 50px;">
+        <h3>The largest galaxies are
+            the type-cD galaxies. First described in 1964 by a paper by Thomas A. Matthews and others, they are
+            a subtype of
+            the more general class of D galaxies, which are giant elliptical galaxies, except that they are much
+            larger.
+            They are popularly known as the supergiant elliptical galaxies and constitute the largest and most
+            luminous
+            galaxies known. These galaxies feature a central elliptical nucleus with an extensive, faint halo of
+            stars
+            extending to megaparsec scales. The profile of their surface brightnesses as a function of their
+            radius (or
+            distance from their cores) falls off more slowly than their smaller counterparts.
+
+            The formation of these cD galaxies remains an active area of research, but the leading model is that
+            they are
+            the result of the mergers of smaller galaxies in the environments of dense clusters, or even those
+            outside of
+            clusters with random overdensities. These processes are the mechanisms that drive the formation of
+            fossil groups
+            or fossil clusters, where a large, relatively isolated, supergiant elliptical resides in the middle
+            of the
+            cluster and are surrounded by an extensive cloud of X-rays as the residue of these galactic
+            collisions. Another
+            older model posits the phenomenon of cooling flow, where the heated gases in clusters collapses
+            towards their
+            centers as they cool, forming stars in the process, a phenomenon observed in clusters such as
+            Perseus, and more
+            recently in the Phoenix Cluster.</h3>
+        </p>
+        <h1><strong>SPIRALS</strong></h1>
+        <p>
+        <h3>Spiral galaxies resemble spiraling pinwheels. Though the stars and other visible material
+            contained
+            in such a
+            galaxy lie mostly on a plane, the majority of mass in spiral galaxies exists in a roughly spherical
+            halo of dark
+            matter which extends beyond the visible component, as demonstrated by the universal rotation curve
+            concept.</h3>
+        </p>
+        <p><img src="spiral galaxy.jpg" alt="M101 spiral galaxy (high resolution)" height="250" width="500"
+                style="float:center; margin: right 15px; border-radius: 50px;">
+        </p>
+        <p>
+        <h3>Spiral galaxies consist of a rotating disk of stars and interstellar medium, along with a central
+            bulge of
+            generally
+            older stars. Extending outward from the bulge are relatively bright arms. In the Hubble
+            classification scheme,
+            spiral
+            galaxies are listed as type S, followed by a letter (a, b, or c) which indicates the degree of
+            tightness of the
+            spiral
+            arms and the size of the central bulge. An Sa galaxy has tightly wound, poorly defined arms and
+            possesses a
+            relatively
+            large core region. At the other extreme, an Sc galaxy has open, well-defined arms and a small core
+            region. A
+            galaxy
+            with poorly defined arms is sometimes referred to as a flocculent spiral galaxy; in contrast to the
+            grand design
+            spiral
+            galaxy that has prominent and well-defined spiral arms. The speed in which a galaxy rotates is
+            thought to
+            correlate
+            with the flatness of the disc as some spiral galaxies have thick bulges, while others are thin and
+            dense.</h3>
+        </p>
+        <p><img src="barred galaxy.png" alt="Barred spiral galaxy NGC 1300" height="250" width="500"
+                style="float:right; margin-left: 15px; border-radius: 50px;"></p>
+
+        <div class="canvas-container">
+            <canvas id="galaxyCanvas"></canvas>
+            <div class="nav-row">
+                <a href="universe.html" class="btn-back">Back</a>
+                <a href="solar.html" class="btn-next">Next</a>
+            </div>
+        </div>
+</body>
+
+</html>
